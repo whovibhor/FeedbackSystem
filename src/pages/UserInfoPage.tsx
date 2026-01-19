@@ -218,7 +218,8 @@ const UserInfoPage = () => {
                 <img
                     src="/LogoCDCMAIN.png"
                     alt="Career Development Center - Shoolini University"
-                    className="h-10 md:h-14 object-contain"
+                    className="h-10 md:h-14 object-contain cursor-pointer"
+                    onClick={() => navigate('/')}
                 />
                 <button
                     onClick={() => setShowLoginModal(true)}
@@ -281,65 +282,47 @@ const UserInfoPage = () => {
                 </div>
 
                 {/* Right Panel - Form */}
-                <div
-                    className="lg:w-1/2 flex items-center justify-center p-4 lg:p-8 lg:bg-slate-50 relative"
-                    style={{
-                        backgroundImage: window.innerWidth < 1024 ? 'url("/backgrounf.jpg")' : 'none',
-                    }}
-                >
-                    {/* Mobile background overlay */}
-                    <div
-                        className="absolute inset-0 lg:hidden"
-                        style={{
-                            backgroundImage: 'url("/backgrounf.jpg")',
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                        }}
-                    >
-                        <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px]"></div>
-                    </div>
-
-                    <div className="w-full max-w-md animate-slide-in relative z-10">
+                <div className="lg:w-1/2 flex items-center justify-center p-3 lg:p-8 bg-white lg:bg-slate-50">
+                    <div className="w-full max-w-md animate-slide-in">
                         {/* Mobile Welcome Text */}
-                        <div className="lg:hidden text-center mb-4">
-                            <h1 className="text-xl font-bold text-gray-800">
+                        <div className="lg:hidden text-center mb-2">
+                            <h1 className="text-lg font-bold text-gray-800">
                                 Welcome to <span className="text-red-600">Shoolini University</span>
                             </h1>
-                            <p className="text-gray-600 text-xs mt-0.5">The Best Private University in India</p>
                         </div>
 
                         {/* Form Card */}
-                        <div className="bg-white rounded-xl p-5 shadow-md">
-                            <div className="mb-4">
-                                <h2 className="text-xl font-semibold text-gray-800">Employer Details</h2>
-                                <p className="text-gray-500 text-sm">Please fill in your information</p>
+                        <div className="bg-white rounded-xl p-4 lg:p-5 lg:shadow-md">
+                            <div className="mb-2 lg:mb-4">
+                                <h2 className="text-lg font-semibold text-gray-800">Employer Details</h2>
+                                <p className="text-gray-500 text-xs">Please fill in your information</p>
                             </div>
 
-                            <form onSubmit={handleSubmit} className="space-y-3">
+                            <form onSubmit={handleSubmit} className="space-y-2 lg:space-y-3">
                                 {/* Name Row */}
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-2 gap-2 lg:gap-3">
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-600 mb-1">
+                                        <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                             First Name <span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="text"
                                             value={formData.firstName}
                                             onChange={(e) => handleChange('firstName', e.target.value)}
-                                            className={`w-full px-3 py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.firstName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.firstName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
                                             placeholder="John"
                                         />
                                         {errors.firstName && <p className="mt-0.5 text-xs text-red-500">{errors.firstName}</p>}
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-600 mb-1">
+                                        <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                             Last Name <span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="text"
                                             value={formData.lastName}
                                             onChange={(e) => handleChange('lastName', e.target.value)}
-                                            className={`w-full px-3 py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.lastName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.lastName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
                                             placeholder="Doe"
                                         />
                                         {errors.lastName && <p className="mt-0.5 text-xs text-red-500">{errors.lastName}</p>}
@@ -347,16 +330,16 @@ const UserInfoPage = () => {
                                 </div>
 
                                 {/* Age and Designation Row */}
-                                <div className="grid grid-cols-3 gap-3">
+                                <div className="grid grid-cols-3 gap-2 lg:gap-3">
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-600 mb-1">
+                                        <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                             Age <span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="number"
                                             value={formData.age}
                                             onChange={(e) => handleChange('age', e.target.value)}
-                                            className={`w-full px-3 py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.age ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.age ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
                                             placeholder="30"
                                             min="18"
                                             max="100"
@@ -364,7 +347,7 @@ const UserInfoPage = () => {
                                         {errors.age && <p className="mt-0.5 text-xs text-red-500">{errors.age}</p>}
                                     </div>
                                     <div className="col-span-2 relative">
-                                        <label className="block text-xs font-medium text-gray-600 mb-1">
+                                        <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                             Designation <span className="text-red-500">*</span>
                                         </label>
                                         <input
@@ -372,8 +355,8 @@ const UserInfoPage = () => {
                                             value={formData.designation}
                                             onChange={(e) => handleChange('designation', e.target.value)}
                                             list="designation-options"
-                                            className={`w-full px-3 py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.designation ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="Select or type designation"
+                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.designation ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            placeholder="Select or type"
                                         />
                                         <datalist id="designation-options">
                                             {designations.map((d) => (
@@ -385,30 +368,30 @@ const UserInfoPage = () => {
                                 </div>
 
                                 {/* Company and Email Row */}
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-2 gap-2 lg:gap-3">
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-600 mb-1">
+                                        <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                             Company <span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="text"
                                             value={formData.companyName}
                                             onChange={(e) => handleChange('companyName', e.target.value)}
-                                            className={`w-full px-3 py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.companyName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="Acme Corporation"
+                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.companyName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            placeholder="Acme Corp"
                                         />
                                         {errors.companyName && <p className="mt-0.5 text-xs text-red-500">{errors.companyName}</p>}
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-600 mb-1">
+                                        <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                             Email <span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="email"
                                             value={formData.email}
                                             onChange={(e) => handleChange('email', e.target.value)}
-                                            className={`w-full px-3 py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.email ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="john@company.com"
+                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.email ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            placeholder="john@co.com"
                                         />
                                         {errors.email && <p className="mt-0.5 text-xs text-red-500">{errors.email}</p>}
                                     </div>
@@ -416,14 +399,14 @@ const UserInfoPage = () => {
 
                                 {/* Phone with Country Code */}
                                 <div>
-                                    <label className="block text-xs font-medium text-gray-600 mb-1">
+                                    <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                         Phone <span className="text-red-500">*</span>
                                     </label>
                                     <div className="flex gap-2">
                                         <select
                                             value={formData.countryCode}
                                             onChange={(e) => handleChange('countryCode', e.target.value)}
-                                            className="px-2 py-2 text-sm border border-gray-100 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+                                            className="px-2 py-1.5 lg:py-2 text-sm border border-gray-100 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
                                         >
                                             {countryCodes.map((c) => (
                                                 <option key={c.code} value={c.code}>
@@ -435,7 +418,7 @@ const UserInfoPage = () => {
                                             type="tel"
                                             value={formData.phoneNumber}
                                             onChange={(e) => handleChange('phoneNumber', e.target.value)}
-                                            className={`flex-1 px-3 py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.phoneNumber ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            className={`flex-1 px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.phoneNumber ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
                                             placeholder="9876543210"
                                         />
                                     </div>
@@ -445,7 +428,7 @@ const UserInfoPage = () => {
                                 {/* Submit */}
                                 <button
                                     type="submit"
-                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition-all mt-3"
+                                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 lg:py-2.5 rounded-lg transition-all mt-2 lg:mt-3"
                                 >
                                     Continue to Feedback →
                                 </button>

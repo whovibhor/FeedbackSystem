@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface StarRatingProps {
     rating: number | null;
@@ -8,10 +8,26 @@ interface StarRatingProps {
 const StarRating = ({ rating, onRatingChange }: StarRatingProps) => {
     const [hoverRating, setHoverRating] = useState<number | null>(null);
 
+    // Reset hover state when rating changes (new question)
+    useEffect(() => {
+        setHoverRating(null);
+    }, [rating]);
+
     const displayRating = hoverRating !== null ? hoverRating : rating;
 
+    // Handle touch end to clear hover state on mobile
+    const handleTouchEnd = () => {
+        // Small delay to allow click to register first
+        setTimeout(() => {
+            setHoverRating(null);
+        }, 50);
+    };
+
     return (
-        <div className="flex justify-center gap-3 md:gap-4">
+        <div
+            className="flex justify-center gap-3 md:gap-4"
+            onTouchEnd={handleTouchEnd}
+        >
             {[1, 2, 3, 4, 5].map((star) => {
                 const isActive = displayRating !== null && star <= displayRating;
                 const isSelected = rating !== null && star <= rating;
@@ -22,14 +38,15 @@ const StarRating = ({ rating, onRatingChange }: StarRatingProps) => {
                         onClick={() => onRatingChange(star)}
                         onMouseEnter={() => setHoverRating(star)}
                         onMouseLeave={() => setHoverRating(null)}
-                        className={`relative transition-transform duration-200 ${isSelected ? 'scale-110' : 'hover:scale-110 active:scale-95'
+                        onTouchStart={() => setHoverRating(star)}
+                        className={`relative transition-transform duration-200 touch-manipulation ${isSelected ? 'scale-110' : 'hover:scale-110 active:scale-95'
                             }`}
                         aria-label={`Rate ${star} stars`}
                     >
                         <svg
                             className={`w-12 h-12 md:w-14 md:h-14 transition-all duration-200 ${isActive
-                                    ? 'text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]'
-                                    : 'text-gray-300 hover:text-amber-200'
+                                ? 'text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]'
+                                : 'text-gray-300 hover:text-amber-200'
                                 }`}
                             fill={isActive ? 'currentColor' : 'none'}
                             stroke="currentColor"

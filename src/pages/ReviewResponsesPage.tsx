@@ -15,7 +15,8 @@ const ReviewResponsesPage = () => {
                     <img
                         src="/LogoCDCMAIN.png"
                         alt="Career Development Center - Shoolini University"
-                        className="h-10 md:h-14 object-contain"
+                        className="h-10 md:h-14 object-contain cursor-pointer"
+                        onClick={() => navigate('/')}
                     />
                 </header>
                 <div className="flex-1 flex items-center justify-center p-4">
@@ -54,7 +55,8 @@ const ReviewResponsesPage = () => {
                 <img
                     src="/LogoCDCMAIN.png"
                     alt="Career Development Center - Shoolini University"
-                    className="h-10 md:h-14 object-contain"
+                    className="h-10 md:h-14 object-contain cursor-pointer"
+                    onClick={() => navigate('/')}
                 />
             </header>
 
@@ -132,8 +134,8 @@ const ReviewResponsesPage = () => {
                                                         ))}
                                                     </div>
                                                     <span className={`text-sm font-semibold px-3 py-1 rounded-full ${answer.rating >= 4 ? 'bg-green-100 text-green-700' :
-                                                            answer.rating >= 3 ? 'bg-yellow-100 text-yellow-700' :
-                                                                'bg-red-100 text-red-700'
+                                                        answer.rating >= 3 ? 'bg-yellow-100 text-yellow-700' :
+                                                            'bg-red-100 text-red-700'
                                                         }`}>
                                                         {getRatingLabel(answer.rating)}
                                                     </span>

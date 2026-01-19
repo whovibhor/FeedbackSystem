@@ -15,6 +15,16 @@ const sanitizeString = (str: string): string => {
         .slice(0, 5000); // Limit length
 };
 
+// Decode HTML entities for display
+const decodeHtmlEntities = (str: string): string => {
+    return str
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#x27;/g, "'")
+        .replace(/&amp;/g, '&');
+};
+
 // Validate rating value
 const isValidRating = (rating: number): boolean => {
     return Number.isInteger(rating) && rating >= 0 && rating <= 5;
@@ -27,7 +37,12 @@ export const getQuestions = (): Question[] => {
         if (!data) return defaultQuestions;
         const parsed = JSON.parse(data);
         if (!Array.isArray(parsed)) return defaultQuestions;
-        return parsed;
+        // Decode HTML entities for display
+        return parsed.map(q => ({
+            ...q,
+            text: decodeHtmlEntities(q.text),
+            category: decodeHtmlEntities(q.category)
+        }));
     } catch {
         return defaultQuestions;
     }
