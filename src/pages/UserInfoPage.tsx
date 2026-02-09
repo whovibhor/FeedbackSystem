@@ -78,8 +78,8 @@ const UserInfoPage = () => {
     const [formData, setFormData] = useState<UserInfo>({
         firstName: '',
         lastName: '',
-        age: '',
-        companyName: '',
+        organizationName: '',
+        organisationHQ: '',
         email: '',
         designation: '',
         countryCode: '+91',
@@ -110,15 +110,15 @@ const UserInfoPage = () => {
         } else if (formData.lastName.length > 50) {
             newErrors.lastName = 'Name too long (max 50 chars)';
         }
-        if (!formData.age.trim()) {
-            newErrors.age = 'Age is required';
-        } else if (isNaN(Number(formData.age)) || Number(formData.age) < 18 || Number(formData.age) > 100) {
-            newErrors.age = 'Enter valid age (18-100)';
+        if (!formData.organizationName.trim()) {
+            newErrors.organizationName = 'Organization name is required';
+        } else if (formData.organizationName.length > 100) {
+            newErrors.organizationName = 'Organization name too long';
         }
-        if (!formData.companyName.trim()) {
-            newErrors.companyName = 'Company name is required';
-        } else if (formData.companyName.length > 100) {
-            newErrors.companyName = 'Company name too long';
+        if (!formData.organisationHQ.trim()) {
+            newErrors.organisationHQ = 'Organisation HQ is required';
+        } else if (formData.organisationHQ.length > 100) {
+            newErrors.organisationHQ = 'Organisation HQ too long';
         }
         if (!formData.email.trim()) {
             newErrors.email = 'Email is required';
@@ -149,8 +149,8 @@ const UserInfoPage = () => {
             const sanitizedData: UserInfo = {
                 firstName: formData.firstName.trim(),
                 lastName: formData.lastName.trim(),
-                age: formData.age.trim(),
-                companyName: formData.companyName.trim(),
+                organizationName: formData.organizationName.trim(),
+                organisationHQ: formData.organisationHQ.trim(),
                 email: formData.email.trim().toLowerCase(),
                 designation: formData.designation.trim(),
                 countryCode: formData.countryCode,
@@ -166,8 +166,8 @@ const UserInfoPage = () => {
         const maxLengths: Partial<Record<keyof UserInfo, number>> = {
             firstName: 50,
             lastName: 50,
-            age: 3,
-            companyName: 100,
+            organizationName: 100,
+            organisationHQ: 100,
             email: 100,
             designation: 100,
             phoneNumber: 15
@@ -310,7 +310,7 @@ const UserInfoPage = () => {
                                             value={formData.firstName}
                                             onChange={(e) => handleChange('firstName', e.target.value)}
                                             className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.firstName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="John"
+                                            placeholder="Enter first name"
                                         />
                                         {errors.firstName && <p className="mt-0.5 text-xs text-red-500">{errors.firstName}</p>}
                                     </div>
@@ -323,30 +323,15 @@ const UserInfoPage = () => {
                                             value={formData.lastName}
                                             onChange={(e) => handleChange('lastName', e.target.value)}
                                             className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.lastName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="Doe"
+                                            placeholder="Enter last name"
                                         />
                                         {errors.lastName && <p className="mt-0.5 text-xs text-red-500">{errors.lastName}</p>}
                                     </div>
                                 </div>
 
-                                {/* Age and Designation Row */}
-                                <div className="grid grid-cols-3 gap-2 lg:gap-3">
-                                    <div>
-                                        <label className="block text-xs font-medium text-gray-600 mb-0.5">
-                                            Age <span className="text-red-500">*</span>
-                                        </label>
-                                        <input
-                                            type="number"
-                                            value={formData.age}
-                                            onChange={(e) => handleChange('age', e.target.value)}
-                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.age ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="30"
-                                            min="18"
-                                            max="100"
-                                        />
-                                        {errors.age && <p className="mt-0.5 text-xs text-red-500">{errors.age}</p>}
-                                    </div>
-                                    <div className="col-span-2 relative">
+                                {/* Designation Row */}
+                                <div className="grid grid-cols-1 gap-2 lg:gap-3">
+                                    <div className="relative">
                                         <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                             Designation <span className="text-red-500">*</span>
                                         </label>
@@ -367,21 +352,38 @@ const UserInfoPage = () => {
                                     </div>
                                 </div>
 
-                                {/* Company and Email Row */}
+                                {/* Organization and Organisation HQ Row */}
                                 <div className="grid grid-cols-2 gap-2 lg:gap-3">
                                     <div>
                                         <label className="block text-xs font-medium text-gray-600 mb-0.5">
-                                            Company <span className="text-red-500">*</span>
+                                            Organization <span className="text-red-500">*</span>
                                         </label>
                                         <input
                                             type="text"
-                                            value={formData.companyName}
-                                            onChange={(e) => handleChange('companyName', e.target.value)}
-                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.companyName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="Acme Corp"
+                                            value={formData.organizationName}
+                                            onChange={(e) => handleChange('organizationName', e.target.value)}
+                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.organizationName ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            placeholder="Enter organization name"
                                         />
-                                        {errors.companyName && <p className="mt-0.5 text-xs text-red-500">{errors.companyName}</p>}
+                                        {errors.organizationName && <p className="mt-0.5 text-xs text-red-500">{errors.organizationName}</p>}
                                     </div>
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-600 mb-0.5">
+                                            Organisation HQ <span className="text-red-500">*</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            value={formData.organisationHQ}
+                                            onChange={(e) => handleChange('organisationHQ', e.target.value)}
+                                            className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.organisationHQ ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
+                                            placeholder="Enter city/location"
+                                        />
+                                        {errors.organisationHQ && <p className="mt-0.5 text-xs text-red-500">{errors.organisationHQ}</p>}
+                                    </div>
+                                </div>
+
+                                {/* Email Row */}
+                                <div className="grid grid-cols-1 gap-2 lg:gap-3">
                                     <div>
                                         <label className="block text-xs font-medium text-gray-600 mb-0.5">
                                             Email <span className="text-red-500">*</span>
@@ -391,7 +393,7 @@ const UserInfoPage = () => {
                                             value={formData.email}
                                             onChange={(e) => handleChange('email', e.target.value)}
                                             className={`w-full px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.email ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="john@co.com"
+                                            placeholder="Enter email address"
                                         />
                                         {errors.email && <p className="mt-0.5 text-xs text-red-500">{errors.email}</p>}
                                     </div>
@@ -419,7 +421,7 @@ const UserInfoPage = () => {
                                             value={formData.phoneNumber}
                                             onChange={(e) => handleChange('phoneNumber', e.target.value)}
                                             className={`flex-1 px-2.5 py-1.5 lg:py-2 text-sm border rounded-lg transition-all focus:ring-2 focus:ring-blue-500 focus:border-transparent ${errors.phoneNumber ? 'border-red-400 bg-red-50' : 'border-gray-100'}`}
-                                            placeholder="9876543210"
+                                            placeholder="Enter phone number"
                                         />
                                     </div>
                                     {errors.phoneNumber && <p className="mt-0.5 text-xs text-red-500">{errors.phoneNumber}</p>}

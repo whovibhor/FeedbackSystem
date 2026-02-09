@@ -100,8 +100,8 @@ export const saveFeedbackSession = (session: FeedbackSession): void => {
         userInfo: {
             firstName: sanitizeString(session.userInfo.firstName).slice(0, 100),
             lastName: sanitizeString(session.userInfo.lastName).slice(0, 100),
-            age: String(Math.min(Math.max(parseInt(session.userInfo.age) || 0, 0), 150)),
-            companyName: sanitizeString(session.userInfo.companyName).slice(0, 200),
+            organizationName: sanitizeString(session.userInfo.organizationName).slice(0, 200),
+            organisationHQ: sanitizeString(session.userInfo.organisationHQ).slice(0, 200),
             email: sanitizeString(session.userInfo.email).slice(0, 200),
             designation: sanitizeString(session.userInfo.designation).slice(0, 200),
             countryCode: sanitizeString(session.userInfo.countryCode).slice(0, 10),

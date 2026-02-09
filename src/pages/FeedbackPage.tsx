@@ -188,7 +188,7 @@ const FeedbackPage = () => {
                 <div className="py-4 text-center text-xs">
                     <span className="text-gray-500">{userInfo.firstName} {userInfo.lastName}</span>
                     <span className="text-gray-400"> • </span>
-                    <span className="text-red-500 font-medium">{userInfo.companyName}</span>
+                    <span className="text-red-500 font-medium">{userInfo.organizationName}</span>
                 </div>
             )}
         </div>

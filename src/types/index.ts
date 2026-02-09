@@ -1,8 +1,8 @@
 export interface UserInfo {
     firstName: string;
     lastName: string;
-    age: string;
-    companyName: string;
+    organizationName: string;
+    organisationHQ: string;
     email: string;
     designation: string;
     countryCode: string;

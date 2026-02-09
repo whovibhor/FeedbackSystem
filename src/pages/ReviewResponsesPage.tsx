@@ -72,7 +72,7 @@ const ReviewResponsesPage = () => {
                             <p className="text-gray-600 text-sm">
                                 Submitted by <span className="font-semibold text-gray-800">{userInfo.firstName} {userInfo.lastName}</span>
                                 <span className="text-gray-400 mx-2">•</span>
-                                <span className="text-gray-500">{userInfo.companyName}</span>
+                                <span className="text-gray-500">{userInfo.organizationName}</span>
                             </p>
                         )}
                     </div>
